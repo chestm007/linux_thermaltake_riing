@@ -39,11 +39,11 @@ class ThermaltakeControllerDriver:
     def _initialize_device(self):
         self.device = usb.core.find(idVendor=self.vendor_id,
                                     idProduct=self.product_id)
-        # fail safe incase last device usage was dirty
-        self.device.reset()
-
         if self.device is None:
             raise ValueError('Device not found')
+
+        # fail safe incase last device usage was dirty
+        self.device.reset()
 
         # Linux kernel sets up a device driver for USB device, which you have
         # to detach. Otherwise trying to interact with the device gives a
